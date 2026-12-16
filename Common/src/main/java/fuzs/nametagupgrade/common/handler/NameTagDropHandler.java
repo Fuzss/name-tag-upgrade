@@ -2,7 +2,7 @@ package fuzs.nametagupgrade.common.handler;
 
 import fuzs.nametagupgrade.common.NameTagUpgrade;
 import fuzs.nametagupgrade.common.config.ServerConfig;
-import fuzs.nametagupgrade.common.init.ModRegistry;
+import fuzs.nametagupgrade.common.init.ModTags;
 import fuzs.nametagupgrade.common.util.FormattedStringUtil;
 import fuzs.puzzleslib.common.api.event.v1.core.EventResult;
 import fuzs.puzzleslib.common.api.event.v1.core.EventResultHolder;
@@ -36,7 +36,7 @@ public class NameTagDropHandler {
             return EventResult.PASS;
         }
 
-        if (livingEntity.getType().canSerialize() && !livingEntity.is(ModRegistry.NEVER_DROPS_NAME_TAG_ENTITY_TAG)
+        if (livingEntity.getType().canSerialize() && !livingEntity.is(ModTags.EntityTypes.NEVER_DROPS_NAME_TAG_ENTITY_TAG)
                 && livingEntity.hasCustomName()) {
             ItemStack itemStack = new ItemStack(Items.NAME_TAG);
             itemStack.set(DataComponents.CUSTOM_NAME, livingEntity.getCustomName());
@@ -56,7 +56,7 @@ public class NameTagDropHandler {
         ItemStack itemInHand = player.getItemInHand(interactionHand);
         if (NameTagUpgrade.CONFIG.get(ServerConfig.class).removeCustomNameUsingShears) {
             if (ToolTypeHelper.INSTANCE.isShears(itemInHand)
-                    && !entity.is(ModRegistry.NEVER_SHEARS_CUSTOM_NAME_ENTITY_TAG)) {
+                    && !entity.is(ModTags.EntityTypes.NEVER_SHEARS_CUSTOM_NAME_ENTITY_TAG)) {
                 if (!isLeashed(entity) && !isReadyForShearing(entity) && !hasShearableEquipment(entity, player)) {
                     InteractionResult interactionResult = shearOffCustomName(player, level, entity);
                     if (interactionResult.consumesAction()) {
@@ -88,7 +88,7 @@ public class NameTagDropHandler {
                 }
 
                 if (NameTagUpgrade.CONFIG.get(ServerConfig.class).returnAppliedNameTags) {
-                    if (!entity.is(ModRegistry.NEVER_RETURNS_APPLIED_NAME_TAG_ENTITY_TAG) && entity.hasCustomName()) {
+                    if (!entity.is(ModTags.EntityTypes.NEVER_RETURNS_APPLIED_NAME_TAG_ENTITY_TAG) && entity.hasCustomName()) {
                         if (level instanceof ServerLevel serverLevel) {
                             spawnNameTagItem(serverLevel, entity);
                         }
@@ -117,7 +117,7 @@ public class NameTagDropHandler {
         }
 
         return entity instanceof Shearable shearable && shearable.readyForShearing()
-                && entity.is(ModRegistry.OVERRIDES_CUSTOM_NAME_SHEARING_ENTITY_TAG);
+                && entity.is(ModTags.EntityTypes.OVERRIDES_CUSTOM_NAME_SHEARING_ENTITY_TAG);
     }
 
     /**

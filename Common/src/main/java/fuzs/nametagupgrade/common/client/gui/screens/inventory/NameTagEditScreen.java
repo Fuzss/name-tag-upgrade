@@ -9,10 +9,10 @@ import fuzs.puzzleslib.common.api.network.v4.MessageSender;
 import fuzs.puzzleslib.common.api.util.v1.ComponentHelper;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -52,7 +52,6 @@ public class NameTagEditScreen extends Screen {
             this.onClose();
         }).bounds(this.width / 2 - 100, this.height / 4 + 120, 200, 20).build());
         this.name = this.createEditBox(this.font, this.leftPos + 62, this.topPos + 26, 103, 12, this.title);
-        this.name.setCanLoseFocus(false);
         this.name.setTextColor(-1);
         this.name.setTextColorUneditable(-1);
         this.name.setInvertHighlightedTextColor(false);
@@ -62,7 +61,7 @@ public class NameTagEditScreen extends Screen {
         this.addRenderableWidget(this.name);
         this.setInitialFocus(this.name);
         if (NameTagUpgrade.CONFIG.get(ServerConfig.class).renamingSupportsFormatting) {
-            this.addRenderableOnly(new FormattingGuideWidget(this.leftPos + this.imageWidth - 7,
+            this.renderables.add(new FormattingGuideWidget(this.leftPos + this.imageWidth - 7,
                     this.topPos + this.titleLabelY,
                     this.font));
         }
@@ -84,8 +83,8 @@ public class NameTagEditScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
         guiGraphics.text(this.font,
                 this.title,
                 this.leftPos + this.titleLabelX,
@@ -95,9 +94,9 @@ public class NameTagEditScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(guiGraphics, mouseX, mouseY, partialTick);
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED,
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+        super.extractBackground(guiGraphics);
+        guiGraphics.blit(GuiPipeline.TEXTURED,
                 TEXTURE_LOCATION,
                 this.leftPos,
                 this.topPos,
@@ -107,7 +106,7 @@ public class NameTagEditScreen extends Screen {
                 this.imageHeight,
                 256,
                 256);
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED,
                 TEXT_FIELD_SPRITE,
                 this.leftPos + 59,
                 this.topPos + 22,
